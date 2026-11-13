@@ -1,11 +1,18 @@
+import type { AuthMode } from "@/lib/schemas/auth";
+
 type FormStateType = {
-  email: string | null;
-  password: string | null;
+  success: boolean;
   message: string;
+  errors?: Record<string, string[]>;
 };
 
 type SubmitButtonProps = {
-  activeTabLabel: string;
+  label: string;
+  pending: boolean;
 };
 
-export type { FormStateType, SubmitButtonProps };
+type AuthFormProps = {
+  mode: AuthMode;
+};
+
+export type { AuthFormProps, FormStateType, SubmitButtonProps };

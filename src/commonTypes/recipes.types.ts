@@ -1,5 +1,11 @@
 import type { ingredientItem } from "@/commonTypes/ingredients.types";
 
+type preparationStepType = {
+  id: number;
+  step: number;
+  description: string;
+};
+
 type recipeItemType = {
   id: number;
   slug: string;
@@ -7,6 +13,8 @@ type recipeItemType = {
   kcal: number;
   ingredients: ingredientItem[];
   img: string;
+  description: string;
+  preparationMethod: preparationStepType[];
 };
 
-export type { recipeItemType };
+export type { preparationStepType, recipeItemType };

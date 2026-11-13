@@ -8,12 +8,15 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import Heart from "@/svg/heart.svg";
 import RestangleStep from "@/svg/rectangleStep.svg";
 import { CommonButton } from "../../ui/Button/CommonButton";
+import {ruPlural} from "@/helpers/plural/plural";
 
 const RecipeBlock = ({ recipe }: RecipeBlockProps) => {
   const router = useRouter();
 
-  const [savedRecipes, setSavedRecipes] =
-  useLocalStorage<recipeItemType[]>("recipes", []);
+  const [savedRecipes, setSavedRecipes] = useLocalStorage<recipeItemType[]>(
+    "recipes",
+    [],
+  );
 
   const isRecipeInFavorites = savedRecipes.find(
     (favRec: recipeItemType) => favRec.id === recipe.id,
@@ -31,42 +34,29 @@ const RecipeBlock = ({ recipe }: RecipeBlockProps) => {
     }
   };
 
-  const preparationMethod = [
-    {
-      id: 11,
-      step: 1,
-      description:
-        "Приготовьте сухарики для простого салата Цезарь с курицей. Для этого срежьте с хлеба корку, мякиш нарежьте кубиками. Выложите их на противень, выстланный бумагой для выпечки, и поместите в духовку, нагретую до 160°C, на 10-15 минут. Они должны подсохнуть и стать хрустящими. Дайте остыть.",
-    },
-    {
-      id: 22,
-      step: 2,
-      description:
-        "Яйца для салата сварите вкрутую. Для этого поместите их в ковшик, залейте холодной водой и доведите до кипения. Перепелиные варите 5 минут, куриные — 8 минут. Воду слейте, яйца залейте холодной водой и дайте остыть. Очистите и разрежьте на половинки (перепелиные) или на четвертинки (куриные).",
-    },
-    {
-      id: 33,
-      step: 3,
-      description:
-        "Приготовьте простой чесночный соус для салата Цезарь с курицей. Чеснок пропустите через пресс в небольшую мисочку. Добавьте лимонный сок, горчицу, майонез, посолите и поперчите по вкусу. Тщательно перемешайте.\n" +
-        "\n",
-    },
-  ];
-
   return (
-    <section className="flex flex-col gap-14 mt-36">
-      <CommonButton theme="default" onClick={() => router.back()}>
+    <section
+      id="printarea"
+      className="flex flex-col gap-16 print:gap-20 mt-18 print:mt-20"
+    >
+      <CommonButton
+        theme="default"
+        onClick={() => router.back()}
+        className={"print:hidden"}
+      >
         Назад
       </CommonButton>
 
-      <div className="flex gap-8">
-        <div className="rounded-4xl w-1/2 border-4 border-orange  shadow-[0_4px_10px_rgba(0,0,0,0.25)] overflow-hidden cursor-pointer">
-          <div className="relative rounded-4xl  w-full h-[126px] lg:h-[476px]">
+      <div className="flex flex-col lg:flex-row print:flex-row gap-12">
+        <div className="rounded-4xl w-full lg:w-1/2 print:w-1/2 border-4 border-orange  shadow-[0_4px_10px_rgba(0,0,0,0.25)] overflow-hidden cursor-pointer">
+          <div className="relative rounded-4xl  w-full h-[126px] lg:h-[476px] print:h-[310px]">
             <Image
               src={recipe.img}
-              alt="promotion"
+              alt="recipe"
               fill
               className="object-cover"
+              priority
+              unoptimized
             />
             <button
               type="button"
@@ -80,22 +70,21 @@ const RecipeBlock = ({ recipe }: RecipeBlockProps) => {
 
         <div className="flex gap-2 w-1/2 flex-shrink-0">
           <div className="flex flex-col gap-16">
-            <div className="text-6xl">{recipe.title}</div>
+            <div className="text-6xl print:text-5xl">{recipe.title}</div>
 
-            <div>25 min</div>
-            <div className="font-spectral text-2xl">
-              Slow cooked, Texas style pulled pork that is served on a toasted
-              and buttered roll. My family’s favorite.{" "}
+            <div className={'text-[clamp(1.5rem,2vw,1.8rem)]'}>{recipe.kcal} ккал / 100 г.</div>
+            <div className="font-spectral text-[clamp(1rem,2vw,1.7rem)]">
+              {recipe.description}
             </div>
 
-            <div className="font-spectral">Servings: 8. Yields: 8.</div>
+            <div className="font-spectral text-[clamp(1rem,2vw,1.2rem)]"> {ruPlural(recipe.ingredients.length, { one: 'ингредиент', few: 'ингредиента', many: 'ингредиентов' })}</div>
           </div>
         </div>
       </div>
 
-      <div className="flex justify-between">
+      <div className="flex flex-col lg:flex-row print:flex-row justify-between">
         <div className="flex flex-col gap-y-6">
-          <div className="text-2xl">Ингредиенты:</div>
+          <div className="text-2xl print:text-3xl">Ингредиенты:</div>
           <div
             className={`
           grid grid-cols-1 gap-x-4 gap-y-8`}
@@ -126,10 +115,10 @@ const RecipeBlock = ({ recipe }: RecipeBlockProps) => {
         </div>
 
         <div className="flex flex-col gap-y-6 w-1/2">
-          <div className="text-2xl">Шаги:</div>
+          <div className="text-2xl print:text-3xl">Шаги:</div>
 
-          <div className="font-spectral flex flex-col gap-10 text-[1.3rem]">
-            {preparationMethod.map((item, index) => (
+          <div className="font-spectral flex flex-col gap-10 text-[1.3rem] print:text-[1.8rem]">
+            {recipe.preparationMethod.map((item, index) => (
               <div key={item.id} className="flex gap-4">
                 {/* SVG-подложка с цифрой внутри */}
                 <div className="relative flex-r-center w-20 h-20 shrink-0">
@@ -140,14 +129,21 @@ const RecipeBlock = ({ recipe }: RecipeBlockProps) => {
                   </span>
                 </div>
 
-                <div>{item.description}</div>
+                <div className="">{item.description}</div>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      <CommonButton theme="default" className="self-center">
+      <CommonButton
+        theme="default"
+        className="self-center print:hidden"
+        onClick={() => {
+          document.documentElement.style.setProperty("--size", "A4 portrait");
+          window.print();
+        }}
+      >
         Распечатать pdf
       </CommonButton>
     </section>

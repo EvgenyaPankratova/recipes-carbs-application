@@ -24,7 +24,7 @@ export const Recommended = ({
 
   return (
     <>
-      <div className="flex flex-col md:flex-row flex-wrap gap-6 h-[600px] md:h-[300px]">
+      <div className="flex flex-col md:flex-row flex-wrap gap-6 h-[600px] md:h-[300px] w-full">
         {fourRandomRecipes.map((recipe, index) => (
           <RecipeCard key={recipe.id} recipe={recipe} />
         ))}

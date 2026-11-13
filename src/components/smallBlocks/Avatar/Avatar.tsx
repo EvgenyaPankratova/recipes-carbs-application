@@ -4,12 +4,18 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { CommonButton } from "@/components/ui/Button/CommonButton";
 import { DoubleBorderContainer } from "@/components/ui/DoubleBorderContainer/DoubleBorderContainer";
+import { ModalWindow } from "@/components/ui/ModalWindow/ModalWindow";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import User from "@/svg/user.svg";
 
-export const Avatar = () => {
-  const [avatar, setAvatar] = useLocalStorage<string | null>("userAvatar", null);
+export const Avatar = ({ email }: { email: string }) => {
+  const [avatar, setAvatar] = useLocalStorage<string | null>(
+    "userAvatar",
+    null,
+  );
   const [preview, setPreview] = useState<string | null>(null);
+
+  const [iModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   useEffect(() => {
     if (avatar) setPreview(avatar);
@@ -35,9 +41,9 @@ export const Avatar = () => {
   };
 
   return (
-    <DoubleBorderContainer className="relative left-4 bg-white before:bg-white max-w-[95%]">
+    <div className="flex flex-col justify-center items-center bg-white  rounded-4xl border-2 border-black/20 p-14">
       {preview ? (
-        <div className="relative w-full h-[330px] xl:w-[330px]">
+        <div className="relative w-full h-[300px] xl:w-[300px] rounded-4xl">
           <Image
             src={preview}
             fill
@@ -46,36 +52,55 @@ export const Avatar = () => {
           ></Image>
         </div>
       ) : (
-        <div className="relative bottom-6">
+        <div className="h-[220px] w-[220px] xl:h-[300px] xl:w-[300px] ">
           <User className="w-full h-full p-14" />
         </div>
       )}
 
-      <div className="flex justify-around items-center absolute bottom-4 w-full">
+      <div className="text-center text-4xl">{email}</div>
+
+      <div className="flex justify-around items-centerw-full">
         <CommonButton className="!max-w-[70%]" theme="default">
-          <div className="relative flex items-center">
+          <div className="relative flex items-center  !cursor-pointer">
             <input
               type="file"
               accept="image/*"
               onChange={handleFileChange}
-              className="opacity-0 max-w-[50%]"
+              className="absolute opacity-0 w-full "
               multiple={false}
             />
-            <p className="absolute -translate-x-1/2 left-1/2 w-full text-[clamp(1rem,2.5vw,1.2rem)]">
+            <p className="w-full text-[clamp(1rem,2.5vw,1.2rem)] text-center">
               {!avatar ? "Выбрать фото" : "Заменить фото"}
             </p>
           </div>
         </CommonButton>
 
         {avatar && (
-          <div
-            className="bg-lightPink cursor-pointer"
-            onClick={() => setAvatar(null)}
+          <CommonButton onClick={() => setIsModalOpen((prev) => !prev)}>
+            Удалить
+          </CommonButton>
+        )}
+        {iModalOpen && (
+          <ModalWindow
+            title="Точно удалить?"
+            onClose={() => setIsModalOpen(false)}
           >
-            удалить
-          </div>
+            <div className="flex gap-8">
+              <CommonButton
+                onClick={() => {
+                  setAvatar(null);
+                  setIsModalOpen(false);
+                }}
+              >
+                Да
+              </CommonButton>
+              <CommonButton onClick={() => setIsModalOpen(false)}>
+                Нет
+              </CommonButton>
+            </div>
+          </ModalWindow>
         )}
       </div>
-    </DoubleBorderContainer>
+    </div>
   );
 };

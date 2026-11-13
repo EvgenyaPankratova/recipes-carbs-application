@@ -23,12 +23,10 @@ const RecipeCard = ({ recipe }: RecipeCardProps) => {
             className="w-full h-full object-cover"
           />
         ) : (
-          <div className="flex justify-center items-center h-full w-full bg-lightPink">
-            no photo
-          </div>
+          <div className="h-full w-full bg-lightPink"></div>
         )}
 
-        <div className="absolute p-4 z-10">
+        <div className="absolute inset-0 p-4 z-10">
           <h3 className="font-semibold text-[clamp(1.5rem,2vw,2rem)] line-clamp-2 xl:line-clamp-3 mb-1">
             {recipe.title}
           </h3>

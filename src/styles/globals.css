@@ -17,6 +17,20 @@
   @apply flex justify-center items-center;
 }
 
+@utility scrollbar-pink {
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: white;
+    border-radius: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #dabfda;
+    border-radius: 4px;
+  }
+}
+
 @theme static {
   --font-magnola: "Magnola", sans-serif;
   --font-imprima: "Imprima", sans-serif;
@@ -32,16 +46,22 @@
   --color-orange: #ff7a00;
   --color-lightPink: #ffe8ff;
   --color-beige: #faebd7;
+
+  --breakpoint-xs: 24rem; /* 384px */
+  --breakpoint-sm: 32rem; /* 512px */
+  --breakpoint-2xl: 90rem; /* 1440px */
 }
 
 /* Общие стили проекта */
+
 main {
   @apply text-black flex-full;
 }
 
 html {
-  @apply text-[0.8rem] leading-[1.2] tracking-[0.1rem] font-normal;
+  @apply text-[0.8rem] leading-[1.2] tracking-[0.1rem] font-normal scrollbar-pink;
   font-family: "Gothic", sans-serif;
+  scrollbar-gutter: stable;
 }
 
 .wrapper {
@@ -49,5 +69,20 @@ html {
 }
 
 .section-gutter {
-  @apply my-16 lg:my-20;
+  @apply my-18 lg:my-24;
+}
+
+@media print {
+  @page {
+    size: var(--size);
+    margin: 0 !important;
+  }
+
+  body::after {
+    display: none !important;
+  }
+
+  #printarea {
+    zoom: 0.65;
+  }
 }

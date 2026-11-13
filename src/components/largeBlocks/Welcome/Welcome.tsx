@@ -3,7 +3,7 @@ import { CommonButton } from "../../ui/Button/CommonButton";
 
 const Welcome = () => {
   return (
-    <section className="section-gutter flex flex-col lg:flex-row items-center justify-between gap-[clamp(3rem,5vw,6rem)] pb-50 xl:pb-64">
+    <section className="section-gutter flex flex-col lg:flex-row items-center justify-between gap-[clamp(3rem,5vw,6rem)] ">
       <div className="w-full lg:flex-1 relative">
         <div className="relative w-full h-[326px] sm:h-[526px] lg:h-[626px] xl:h-[726px] shadow-[0_4px_10px_rgba(0,0,0,0.25)] rounded-2xl lg:rounded-4xl overflow-hidden">
           <Image

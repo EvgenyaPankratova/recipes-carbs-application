@@ -5,9 +5,7 @@ import { usePathname } from "next/navigation";
 const BreadCrumbs = () => {
   const pathname = usePathname();
 
-  const links = [
-    { id: crypto.randomUUID(), title: pathname.slice(1) || "link", link: "/" },
-  ];
+  const links = [{ title: pathname.slice(1) || "link", link: "/" }];
   const linksClassName =
     "hover:underline underline-offset-2 opacity-50 cursor-pointer";
 
@@ -21,7 +19,7 @@ const BreadCrumbs = () => {
         </li>
         {links.map((link, i) => (
           <li
-            key={link.id}
+            key={link.title + i}
             className='before:inline-block before:w-[2ch] before:text-center before:content-["/"] opacity-100'
           >
             {link.link && i !== links.length - 1 ? (

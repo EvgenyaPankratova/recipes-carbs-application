@@ -1,6 +1,6 @@
 import BreadCrumbs from "@/components/largeBlocks/BreadCrumbs/BreadCrumbs";
 import type { CommonBlockProps } from "@/components/largeBlocks/CommonBlock/CommonBlock.types";
-import { Tooltip } from "@/components/smallBlocks/Tooltip/Tooltip";
+import { Tooltip } from "@/components/ui/Tooltip/Tooltip";
 import { CommonButton } from "../../ui/Button/CommonButton";
 
 const CommonBlock = ({

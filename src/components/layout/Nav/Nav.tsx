@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Tooltip } from "@/components/smallBlocks/Tooltip/Tooltip";
+import { Tooltip } from "@/components/ui/Tooltip/Tooltip";
 import useMediaQuery from "@/hooks/useMediaQuery";
 import Heart from "@/svg/heart.svg";
 import ResLogo from "@/svg/resLogo.svg";
@@ -18,11 +18,11 @@ export const Nav = () => {
   const isLg = useMediaQuery("(min-width : 1024px)");
 
   const NAV_ITEMS = [
-    { id: crypto.randomUUID(), href: "/", label: "Главная" },
-    { id: crypto.randomUUID(), href: "/about", label: "О сервисе" },
-    { id: crypto.randomUUID(), href: "/recipes", label: "Все рецепты" },
+    { id: "Главная", href: "/", label: "Главная" },
+    { id: "О сервисе", href: "/about", label: "О сервисе" },
+    { id: "Все", href: "/recipes", label: "Все рецепты" },
     {
-      id: crypto.randomUUID(),
+      id: "Поиск",
       href: "/search",
       label: "Поиск по ингредиентам",
     },
@@ -30,13 +30,13 @@ export const Nav = () => {
 
   const NAV_ICONS = [
     {
-      id: crypto.randomUUID(),
+      id: "кабинет",
       href: "/account",
       label: "Личный кабинет",
       icon: "User",
     },
     {
-      id: crypto.randomUUID(),
+      id: "Избранное",
       href: "/favorites",
       label: "Избранное",
       icon: "Heart",

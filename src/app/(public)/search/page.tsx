@@ -16,7 +16,7 @@ export default async function Page() {
   ]);
 
   return (
-    <div className="container pt-2">
+    <div>
       <SearchBlock ingredients={ingredients} recipes={recipes} />
     </div>
   );

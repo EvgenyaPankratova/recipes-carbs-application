@@ -10,11 +10,11 @@ const RecommendedIntro = ({ recipes }: { recipes: recipeItemType[] }) => {
   const [isRecommendedOpen, setIsRecommendedOpen] = useState(false);
 
   return (
-    <section className="section-gutter flex flex-col">
+    <section className="section-gutter flex  flex-col justify-center items-center  min-h-[250px] pt-18 md:pt-32 lg:pt-64">
       <div
-        className={`${!isRecommendedOpen ? "block" : "hidden"} relative w-full mx-auto max-w-[50rem]`}
+        className={`${!isRecommendedOpen ? "block" : "hidden"} relative flex justify-center items-center w-full max-w-[50rem]`}
       >
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[2]">
+        <div className="z-[2]">
           <CommonButton
             theme="transparent"
             onClick={() => setIsRecommendedOpen(!isRecommendedOpen)}
@@ -23,7 +23,7 @@ const RecommendedIntro = ({ recipes }: { recipes: recipeItemType[] }) => {
           </CommonButton>
         </div>
 
-        <div className="absolute left-[45%] bottom-[5%] w-44 h-[146px] rounded-3xl overflow-hidden shadow-[0_4px_8px_rgba(0,0,0,0.25)]">
+        <div className="absolute right-[5%] sm:right-[25%] bottom-[2%] sm:-bottom-[25%] w-44 h-[146px] rounded-3xl overflow-hidden shadow-[0_4px_8px_rgba(0,0,0,0.25)]">
           <Image
             src="/img/cocktail.png"
             alt="cocktail"
@@ -32,7 +32,7 @@ const RecommendedIntro = ({ recipes }: { recipes: recipeItemType[] }) => {
           />
         </div>
 
-        <div className="absolute left-[10%] sm:left-[25%] w-44 h-[130px] rounded-3xl overflow-hidden">
+        <div className="absolute left-0 xs:left-[15%] sm:left-[25%] w-44 h-[130px] rounded-3xl overflow-hidden">
           <Image
             src="/img/pizza.jpg"
             alt="pizza"

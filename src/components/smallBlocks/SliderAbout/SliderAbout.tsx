@@ -21,6 +21,7 @@ const ICON_CYCLE = [ICONS.Cake, ICONS.Noodle, ICONS.Takos];
 export const SliderAbout = () => {
   const isLg = useMediaQuery("(min-width : 1024px)");
 
+  //повторение по 3 иконки
   const slides = Array.from({ length: 12 }, (_, i) => {
     const group = Math.floor(i / 3);
     const label = ICON_LABELS[i % 3];
@@ -38,12 +39,12 @@ export const SliderAbout = () => {
   });
 
   return (
-    <div className="h-[100px] w-full lg:sticky lg:top-0 lg:h-0 lg:w-36 ">
+    <div className="h-[100px] w-screen">
       <Swiper
-        className="h-[100px] w-full lg:absolute lg:top-0 lg:left-0 lg:h-screen lg:w-fit"
-        direction={isLg ? "vertical" : "horizontal"}
+        className="h-[100px] w-full lg:w-screen"
+        direction="horizontal"
         spaceBetween={12}
-        slidesPerView={isLg ? 6 : 4}
+        slidesPerView={isLg ? 9 : 4}
         loop
         speed={3000}
         autoplay={{ delay: 0, disableOnInteraction: false }}
