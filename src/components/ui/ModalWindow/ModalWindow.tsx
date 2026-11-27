@@ -76,7 +76,7 @@ export const ModalWindow = ({
             onClick={requestClose}
             aria-label="Закрыть"
           >
-            <Close className="w-full h-full stroke-2">✕</Close>
+            <Close className="w-full h-full stroke-2"></Close>
           </button>
         </div>
       </div>

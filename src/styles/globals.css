@@ -2,7 +2,9 @@
 @import "./fonts.css";
 
 /* Импорт стилей библиотек */
-
+@import "swiper/css";
+@import "swiper/css/navigation";
+@import "swiper/css/effect-cards";
 /* Импорт стилей компонентов */
 
 @utility container {
